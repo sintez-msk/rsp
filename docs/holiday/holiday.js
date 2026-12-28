@@ -122,13 +122,13 @@
   }
 
   function makeFlakes() {
-    var count = window.innerWidth < 720 ? 36 : 70;
+    var count = window.innerWidth < 720 ? 14 : 26;
     flakes = [];
     for (var i = 0; i < count; i++) {
       flakes.push({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
-        size: 13 + Math.random() * 14,
+        size: 11 + Math.random() * 10,
         glyph: ['❄', '❅', '❆'][i % 3],
         s: 0.35 + Math.random() * 0.95,
         w: 0.4 + Math.random() * 0.8,
