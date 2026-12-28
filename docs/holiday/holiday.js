@@ -147,9 +147,12 @@
     ctx.font = f.size + 'px "Segoe UI Symbol", "Segoe UI", "Noto Sans Symbols", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.shadowColor = 'rgba(255,255,255,0.95)';
+    ctx.shadowColor = 'rgba(90, 120, 150, 0.45)';
     ctx.shadowBlur = 3;
-    ctx.fillStyle = 'rgba(108, 140, 168,' + f.a + ')';
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(170, 195, 215,' + (f.a * 0.55) + ')';
+    ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
+    ctx.strokeText(f.glyph, 0, 0);
     ctx.fillText(f.glyph, 0, 0);
     ctx.restore();
   }
