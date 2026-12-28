@@ -39,16 +39,35 @@
   width: 10px;
   height: 14px;
   border-radius: 45% 45% 50% 50%;
-  box-shadow: 0 0 9px currentColor;
-  animation: ny-twinkle 1.8s ease-in-out infinite;
+  box-shadow: 0 0 10px currentColor, 0 0 18px currentColor;
+  animation: ny-twinkle 1.15s ease-in-out infinite;
 }
 
-.ny-lights i:nth-child(3n) { animation-delay: .35s; }
-.ny-lights i:nth-child(3n+1) { animation-delay: .7s; }
-
 @keyframes ny-twinkle {
+  0%, 100% { opacity: 1; filter: brightness(1.2); }
+  50% { opacity: .28; filter: brightness(.75); }
+}
+
+.ny-tree {
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ny-tree svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ny-tree-bulb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ny-blink 1.05s ease-in-out infinite;
+}
+
+@keyframes ny-blink {
   0%, 100% { opacity: 1; }
-  50% { opacity: .45; }
+  50% { opacity: .18; }
 }
 
 .ny-greeting {
@@ -71,6 +90,19 @@
 
 .ny-classic .wrap {
   padding-top: 8px;
+}
+
+.ny-classic header.page-header {
+  position: relative;
+  min-height: 148px;
+  padding-right: 124px;
+}
+
+.ny-classic .ny-tree {
+  position: absolute;
+  right: 0;
+  top: 4px;
+  width: 112px;
 }
 
 .ny-classic .ny-greeting {
@@ -141,6 +173,22 @@
   padding-top: 6px;
 }
 
+.ny-v2 .intro {
+  position: relative;
+  padding-right: 128px;
+}
+
+.ny-v2 .intro-note {
+  visibility: hidden;
+}
+
+.ny-v2 .ny-tree {
+  position: absolute;
+  right: 0;
+  top: 36px;
+  width: 118px;
+}
+
 .ny-v2 .ny-greeting {
   margin-top: 14px;
   color: #74648d;
@@ -189,13 +237,32 @@
   content: " Пусть новый год будет светлым.";
 }
 
+@media (max-width: 1000px) {
+  .ny-v2 .intro { padding-right: 108px; }
+  .ny-v2 .intro-note { display: none; }
+  .ny-v2 .ny-tree { width: 96px; top: 48px; }
+}
+
 @media (max-width: 720px) {
   .ny-garland,
   .ny-garland svg { height: 46px; }
-  .ny-lights { top: 15px; }
+  .ny-lights { top: 15px; left: 4%; right: 4%; }
   .ny-lights i { width: 8px; height: 11px; }
+  .ny-classic header.page-header {
+    min-height: 0;
+    padding-right: 86px;
+  }
+  .ny-classic .ny-tree { width: 78px; top: 0; }
   .ny-classic header.page-header h1::after { font-size: 0.8em; }
   .ny-v2 .brand small::after { display: none; }
+  .ny-v2 .intro { padding-right: 0; }
+  .ny-v2 .ny-tree {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 86px;
+    margin: 12px 0 0 auto;
+  }
 }
 
 body.dialog-open .ny-snow,
@@ -204,6 +271,7 @@ body:has(dialog[open]) .ny-snow {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ny-lights i { animation: none; }
+  .ny-lights i,
+  .ny-tree-bulb { animation: none; }
   .ny-snow { display: none; }
 }
