@@ -102,104 +102,31 @@
 
   if (reduceMotion) return;
 
-  var canvas = document.createElement('canvas');
-  canvas.className = 'ny-snow';
-  canvas.setAttribute('aria-hidden', 'true');
-  body.appendChild(canvas);
+  var layer = document.createElement('div');
+  layer.className = 'ny-snow';
+  layer.setAttribute('aria-hidden', 'true');
+  body.appendChild(layer);
 
-  var ctx = canvas.getContext('2d');
-  var flakes = [];
-  var running = true;
-  var raf = 0;
-
-  function resize() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(window.innerWidth * dpr);
-    canvas.height = Math.floor(window.innerHeight * dpr);
-    canvas.style.width = window.innerWidth + 'px';
-    canvas.style.height = window.innerHeight + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  function makeFlakes() {
+  function startSnowfall() {
+    var glyphs = ['❄', '❅', '❆', '✦', '·'];
     var count = window.innerWidth < 720 ? 14 : 26;
-    flakes = [];
+    layer.innerHTML = '';
     for (var i = 0; i < count; i++) {
-      flakes.push({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        size: 11 + Math.random() * 10,
-        glyph: ['❄', '❅', '❆'][i % 3],
-        s: 0.35 + Math.random() * 0.95,
-        w: 0.4 + Math.random() * 0.8,
-        a: 0.7 + Math.random() * 0.28,
-        rot: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.025,
-        p: Math.random() * Math.PI * 2
-      });
+      var flake = document.createElement('span');
+      var size = 10 + Math.random() * 16;
+      var duration = 9 + Math.random() * 14;
+      flake.className = 'ny-snowflake';
+      flake.textContent = glyphs[i % glyphs.length];
+      flake.style.left = (Math.random() * 100) + '%';
+      flake.style.fontSize = size + 'px';
+      flake.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+      flake.style.animationDuration = duration + 's';
+      flake.style.animationDelay = (-Math.random() * duration) + 's';
+      flake.style.opacity = String(0.72 + Math.random() * 0.28);
+      layer.appendChild(flake);
     }
   }
 
-  function drawSnowflake(f) {
-    ctx.save();
-    ctx.translate(f.x, f.y);
-    ctx.rotate(f.rot);
-    ctx.font = f.size + 'px "Segoe UI Symbol", "Segoe UI", "Noto Sans Symbols", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.shadowColor = 'rgba(90, 120, 150, 0.45)';
-    ctx.shadowBlur = 3;
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = 'rgba(170, 195, 215,' + (f.a * 0.55) + ')';
-    ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
-    ctx.strokeText(f.glyph, 0, 0);
-    ctx.fillText(f.glyph, 0, 0);
-    ctx.restore();
-  }
-
-  function draw() {
-    if (!running) return;
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    for (var i = 0; i < flakes.length; i++) {
-      var f = flakes[i];
-      f.p += 0.012;
-      f.rot += f.spin;
-      f.y += f.s;
-      f.x += Math.sin(f.p) * f.w;
-      if (f.y > window.innerHeight + 12) {
-        f.y = -12;
-        f.x = Math.random() * window.innerWidth;
-      }
-      if (f.x > window.innerWidth + 12) f.x = -12;
-      if (f.x < -12) f.x = window.innerWidth + 12;
-      drawSnowflake(f);
-    }
-    ctx.shadowBlur = 0;
-    raf = window.requestAnimationFrame(draw);
-  }
-
-  function start() {
-    if (running && raf) return;
-    running = true;
-    draw();
-  }
-
-  function stop() {
-    running = false;
-    if (raf) window.cancelAnimationFrame(raf);
-    raf = 0;
-  }
-
-  resize();
-  makeFlakes();
-  start();
-
-  window.addEventListener('resize', function () {
-    resize();
-    makeFlakes();
-  });
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) stop();
-    else start();
-  });
+  startSnowfall();
+  window.addEventListener('resize', startSnowfall);
 })();

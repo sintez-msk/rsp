@@ -9,7 +9,30 @@
   position: fixed;
   inset: 0;
   z-index: 30;
+  overflow: hidden;
   pointer-events: none;
+}
+
+.ny-snowflake {
+  position: absolute;
+  top: -12px;
+  color: #fff;
+  opacity: 0.85;
+  user-select: none;
+  text-shadow:
+    0 0 1px rgba(95, 125, 150, 0.95),
+    0 0 4px rgba(150, 175, 195, 0.75),
+    0 0 8px rgba(255, 255, 255, 0.85);
+  animation-name: ny-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes ny-snowfall {
+  0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 1; }
+  100% { transform: translate3d(var(--drift), 110vh, 0) rotate(360deg); opacity: 0.7; }
 }
 
 .ny-garland {
